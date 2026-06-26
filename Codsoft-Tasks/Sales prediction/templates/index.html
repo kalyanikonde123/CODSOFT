@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SalesForge - Sales Prediction AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="brand-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <span class="brand-text">SalesForge</span>
+                <span class="brand-tag">AI Predictor</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="#" class="nav-link"><i class="fas fa-chart-bar"></i> Analytics</a>
+                <a href="#" class="nav-link"><i class="fas fa-cog"></i> Settings</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-github" onclick="window.open('https://github.com/yourusername/sales-prediction', '_blank')">
+                    <i class="fab fa-github"></i> GitHub
+                </button>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <span class="hero-badge"><i class="fas fa-rocket"></i> Machine Learning Powered</span>
+                <h1>Predict Sales <br>with <span class="highlight">AI Precision</span></h1>
+                <p>Optimize your advertising strategy with accurate sales predictions based on TV, Radio, and Newspaper spend.</p>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <span class="stat-number" id="totalRecords">200+</span>
+                    <span class="stat-label">Campaigns Analyzed</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="avgSales">$15.2K</span>
+                    <span class="stat-label">Average Sales</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">98%</span>
+                    <span class="stat-label">Prediction Accuracy</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div class="dashboard-grid">
+            <!-- Left: Input Panel -->
+            <div class="input-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-sliders-h"></i> Advertising Budget</h2>
+                    <p>Enter your advertising spend to get instant sales prediction</p>
+                </div>
+                
+                <form id="predictionForm" class="input-form">
+                    <div class="input-group">
+                        <label for="tv">
+                            <i class="fas fa-tv"></i>
+                            <span>TV Advertising</span>
+                            <span class="input-unit">($ thousands)</span>
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="number" id="tv" name="tv" step="0.1" min="0" value="230.1" required>
+                            <span class="input-currency">$</span>
+                        </div>
+                        <div class="input-hint">
+                            <i class="fas fa-lightbulb"></i>
+                            Recommended: 200-300 for optimal reach
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="radio">
+                            <i class="fas fa-radio"></i>
+                            <span>Radio Advertising</span>
+                            <span class="input-unit">($ thousands)</span>
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="number" id="radio" name="radio" step="0.1" min="0" value="37.8" required>
+                            <span class="input-currency">$</span>
+                        </div>
+                        <div class="input-hint">
+                            <i class="fas fa-lightbulb"></i>
+                            Effective for local audience engagement
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="newspaper">
+                            <i class="fas fa-newspaper"></i>
+                            <span>Newspaper Advertising</span>
+                            <span class="input-unit">($ thousands)</span>
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="number" id="newspaper" name="newspaper" step="0.1" min="0" value="69.2" required>
+                            <span class="input-currency">$</span>
+                        </div>
+                        <div class="input-hint">
+                            <i class="fas fa-lightbulb"></i>
+                            Traditional media with specific demographic reach
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-predict" id="predictBtn">
+                        <i class="fas fa-rocket"></i>
+                        <span>Predict Sales Now</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <div class="model-info">
+                    <div class="info-item">
+                        <i class="fas fa-brain"></i>
+                        <span>Linear Regression Model</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-database"></i>
+                        <span>200+ Data Points</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>R² Score: 0.897</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Result Panel -->
+            <div class="result-panel">
+                <div class="result-card" id="resultCard">
+                    <div class="result-header">
+                        <div class="result-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div>
+                            <h3>Sales Forecast</h3>
+                            <p>Real-time prediction based on your inputs</p>
+                        </div>
+                    </div>
+
+                    <div class="prediction-display" id="predictionDisplay">
+                        <div class="prediction-number">
+                            <span class="number" id="salesNumber">22.1</span>
+                            <span class="unit">K</span>
+                        </div>
+                        <span class="prediction-label">Expected Sales ($)</span>
+                        <div class="confidence-badge">
+                            <i class="fas fa-check-circle"></i>
+                            High Confidence
+                        </div>
+                    </div>
+
+                    <div class="insights-grid">
+                        <div class="insight-item">
+                            <div class="insight-icon"><i class="fas fa-tv"></i></div>
+                            <div class="insight-content">
+                                <span class="insight-label">TV Impact</span>
+                                <span class="insight-value" id="insightTv">230.1K</span>
+                                <span class="insight-sub" id="tvImpact">High Impact</span>
+                            </div>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-icon"><i class="fas fa-radio"></i></div>
+                            <div class="insight-content">
+                                <span class="insight-label">Radio Impact</span>
+                                <span class="insight-value" id="insightRadio">37.8K</span>
+                                <span class="insight-sub" id="radioImpact">Medium Impact</span>
+                            </div>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-icon"><i class="fas fa-newspaper"></i></div>
+                            <div class="insight-content">
+                                <span class="insight-label">Newspaper Impact</span>
+                                <span class="insight-value" id="insightNewspaper">69.2K</span>
+                                <span class="insight-sub" id="newsImpact">Low Impact</span>
+                            </div>
+                        </div>
+                        <div class="insight-item highlight">
+                            <div class="insight-icon"><i class="fas fa-chart-pie"></i></div>
+                            <div class="insight-content">
+                                <span class="insight-label">ROI Estimate</span>
+                                <span class="insight-value" id="insightRoi">12.4%</span>
+                                <span class="insight-sub">Return on Investment</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-secondary" onclick="resetInputs()">
+                            <i class="fas fa-undo"></i> Reset
+                        </button>
+                        <button class="btn-secondary" onclick="exportResult()">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-chart-line"></i>
+                    <span>SalesForge AI</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+                <p class="footer-text">© 2024 SalesForge. Built with <i class="fas fa-heart" style="color: #ff6b6b;"></i> for data-driven decisions</p>
+            </div>
+        </footer>
+    </div>
+
+    <div id="loader" class="loader-overlay" style="display: none;">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <p>Analyzing your campaign data...</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
